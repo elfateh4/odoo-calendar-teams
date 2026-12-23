@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_teams_meeting_user,Teams Meeting User,model_teams_meeting,calendar_teams_integration.group_teams_user,1,1,1,1
+access_teams_meeting_manager,Teams Meeting Manager,model_teams_meeting,calendar_teams_integration.group_teams_manager,1,1,1,1
+access_teams_meeting_admin,Teams Meeting Admin,model_teams_meeting,calendar_teams_integration.group_teams_admin,1,1,1,1
+access_teams_wizard_user,Teams Wizard User,model_teams_integration_wizard,calendar_teams_integration.group_teams_user,1,1,1,0
+access_teams_wizard_manager,Teams Wizard Manager,model_teams_integration_wizard,calendar_teams_integration.group_teams_manager,1,1,1,1
+access_teams_wizard_admin,Teams Wizard Admin,model_teams_integration_wizard,calendar_teams_integration.group_teams_admin,1,1,1,1
+access_calendar_event_teams_user,Calendar Event Teams User,calendar.model_calendar_event,calendar_teams_integration.group_teams_user,1,1,1,1
+access_calendar_event_teams_manager,Calendar Event Teams Manager,calendar.model_calendar_event,calendar_teams_integration.group_teams_manager,1,1,1,1
+access_ir_config_parameter_teams_manager,System Parameters Teams Manager,base.model_ir_config_parameter,calendar_teams_integration.group_teams_manager,1,1,1,0
+access_ir_config_parameter_teams_admin,System Parameters Teams Admin,base.model_ir_config_parameter,calendar_teams_integration.group_teams_admin,1,1,1,1
+access_res_users_teams_user,Users Teams User,base.model_res_users,calendar_teams_integration.group_teams_user,1,1,0,0
+access_res_users_teams_manager,Users Teams Manager,base.model_res_users,calendar_teams_integration.group_teams_manager,1,1,0,0
+access_res_users_teams_admin,Users Teams Admin,base.model_res_users,calendar_teams_integration.group_teams_admin,1,1,1,0

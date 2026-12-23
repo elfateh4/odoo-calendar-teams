@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- OAuth Success Page -->
+    <template id="oauth_success" name="Teams Integration Success">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <title>Teams Integration - Success</title>
+            </t>
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <div class="text-success mb-3">
+                                    <i class="fa fa-check-circle fa-3x"></i>
+                                </div>
+                                <h3 class="card-title text-success">Success!</h3>
+                                <p class="card-text">
+                                    Microsoft Teams integration has been successfully configured for 
+                                    <strong t-esc="user.name"/>.
+                                </p>
+                                <p class="text-muted">
+                                    You can now close this window and return to Odoo. 
+                                    Teams meetings will be automatically created for your calendar events.
+                                </p>
+                                <a href="/web" class="btn btn-primary">
+                                    <i class="fa fa-arrow-left"></i> Return to Odoo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- OAuth Error Page -->
+    <template id="oauth_error" name="Teams Integration Error">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <title>Teams Integration - Error</title>
+            </t>
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <div class="text-danger mb-3">
+                                    <i class="fa fa-exclamation-triangle fa-3x"></i>
+                                </div>
+                                <h3 class="card-title text-danger">Authentication Failed</h3>
+                                <p class="card-text">
+                                    <strong>Error:</strong> <span t-esc="error"/>
+                                </p>
+                                <p class="text-muted" t-if="error_description">
+                                    <span t-esc="error_description"/>
+                                </p>
+                                <div class="mt-4">
+                                    <a href="/calendar_teams/oauth/authorize" class="btn btn-primary">
+                                        <i class="fa fa-refresh"></i> Try Again
+                                    </a>
+                                    <a href="/web" class="btn btn-secondary ml-2">
+                                        <i class="fa fa-arrow-left"></i> Return to Odoo
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

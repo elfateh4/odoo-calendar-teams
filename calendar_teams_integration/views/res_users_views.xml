@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit User Form View -->
+    <record id="view_users_form_teams" model="ir.ui.view">
+        <field name="name">res.users.form.teams</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Teams Integration tab (only for Teams managers and admins) -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Teams Integration" name="teams_integration" 
+                      groups="calendar_teams_integration.group_teams_manager,calendar_teams_integration.group_teams_admin">
+                    <group>
+                        <group name="teams_status" string="Integration Status">
+                            <field name="teams_integration_active" readonly="1" 
+                                   widget="boolean_toggle"/>
+                            <field name="teams_user_id" readonly="1" 
+                                   invisible="not teams_user_id"/>
+                            <field name="teams_token_expires" readonly="1" 
+                                   invisible="not teams_token_expires"/>
+                        </group>
+                        <group name="teams_actions" string="Actions">
+                            <button name="action_configure_teams_integration" 
+                                    string="Configure Teams Integration" 
+                                    type="object" 
+                                    class="btn-primary"
+                                    icon="fa-cog"
+                                    invisible="teams_integration_active"/>
+                            <button name="action_disconnect_teams" 
+                                    string="Disconnect Teams" 
+                                    type="object" 
+                                    class="btn-warning"
+                                    icon="fa-unlink"
+                                    invisible="not teams_integration_active"
+                                    confirm="Are you sure you want to disconnect Teams integration?"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" 
+                         invisible="teams_integration_active">
+                        <h4>
+                            <i class="fa fa-info-circle"/> Teams Integration Setup
+                        </h4>
+                        <p>
+                            To enable automatic Teams meeting creation:
+                        </p>
+                        <ol>
+                            <li>Click "Configure Teams Integration"</li>
+                            <li>Authenticate with your Microsoft account</li>
+                            <li>Grant permissions for calendar access</li>
+                            <li>Teams meetings will be created automatically for calendar events</li>
+                        </ol>
+                    </div>
+                    <div class="alert alert-success" role="alert" 
+                         invisible="not teams_integration_active">
+                        <h4>
+                            <i class="fa fa-check-circle"/> Teams Integration Active
+                        </h4>
+                        <p>
+                            Your Microsoft Teams integration is active. Calendar events will 
+                            automatically create Teams meetings when you're the organizer.
+                        </p>
+                    </div>
+                    <!-- Debug fields (only for administrators) -->
+                    <group name="teams_debug" string="Debug Information" 
+                           invisible="not context.get('show_debug_fields')"
+                           groups="calendar_teams_integration.group_teams_admin">
+                        <field name="teams_access_token" readonly="1" 
+                               password="True"
+                               groups="calendar_teams_integration.group_teams_admin"/>
+                        <field name="teams_refresh_token" readonly="1" 
+                               password="True"
+                               groups="calendar_teams_integration.group_teams_admin"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <!-- User Preferences Form View -->
+    <record id="view_users_form_simple_teams" model="ir.ui.view">
+        <field name="name">res.users.form.simple.teams</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <!-- Add Teams integration to user preferences (only for Teams managers and admins) -->
+            <xpath expr="//group[@name='preferences']" position="after">
+                <group name="teams_integration" string="Microsoft Teams Integration"
+                       groups="calendar_teams_integration.group_teams_manager,calendar_teams_integration.group_teams_admin">
+                    <field name="teams_integration_active" readonly="1" 
+                           widget="boolean_toggle"/>
+                    <button name="action_configure_teams_integration" 
+                            string="Configure Teams Integration" 
+                            type="object" 
+                            class="btn-sm btn-primary"
+                            invisible="teams_integration_active"/>
+                    <button name="action_disconnect_teams" 
+                            string="Disconnect" 
+                            type="object" 
+                            class="btn-sm btn-warning"
+                            invisible="not teams_integration_active"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

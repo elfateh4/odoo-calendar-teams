@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Calendar Event Form View -->
+    <record id="view_calendar_event_form_teams" model="ir.ui.view">
+        <field name="name">calendar.event.form.teams</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+        <field name="arch" type="xml">            <!-- Add Teams meeting button to button box -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_configure_teams_integration" 
+                        string="Connect to Teams" 
+                        type="object" 
+                        class="oe_stat_button"
+                        icon="fa-plug"
+                        invisible="organizer_teams_connected"
+                        groups="calendar_teams_integration.group_teams_user"/>
+                <button name="action_create_teams_meeting" 
+                        string="Create Teams Meeting" 
+                        type="object" 
+                        class="oe_stat_button"
+                        icon="fa-video-camera"
+                        invisible="teams_meeting_created or not organizer_teams_connected"
+                        groups="calendar_teams_integration.group_teams_user"/>
+                <button name="action_open_teams_meeting" 
+                        string="Join Teams Meeting" 
+                        type="object" 
+                        class="oe_stat_button btn-success"
+                        icon="fa-external-link"
+                        invisible="not teams_join_url"
+                        groups="calendar_teams_integration.group_teams_user"/>
+                <button name="action_diagnose_teams_integration" 
+                        string="Teams Diagnostic" 
+                        type="object" 
+                        class="oe_stat_button"
+                        icon="fa-bug"
+                        groups="calendar_teams_integration.group_teams_admin"/>
+            </xpath>
+            <!-- Add Teams meeting status alert -->
+            <xpath expr="//div[@class='alert alert-info oe_edit_only']" position="after">
+                <div invisible="not teams_meeting_created" 
+                     class="alert alert-success" 
+                     role="alert"
+                     groups="calendar_teams_integration.group_teams_user">
+                    <i class="fa fa-check-circle"/>
+                    <strong>Teams Meeting Created!</strong>
+                    <span invisible="not teams_join_url" class="ml-2">
+                        Use the Teams Join URL field below to join the meeting.
+                    </span>
+                </div>
+            </xpath>
+            <!-- Add Teams integration fields after location -->
+            <xpath expr="//field[@name='location']" position="after">
+                <field name="teams_meeting_created" readonly="1" invisible="1"/>
+                <field name="organizer_teams_connected" readonly="1" invisible="1"/>
+                <field name="teams_meeting_id" readonly="1" 
+                       invisible="not teams_meeting_id"
+                       string="Teams Meeting ID"
+                       groups="calendar_teams_integration.group_teams_user"/>
+                <field name="teams_join_url" readonly="1" 
+                       widget="url" 
+                       string="Teams Join URL"
+                       invisible="not teams_join_url"
+                       groups="calendar_teams_integration.group_teams_user"/>
+                <field name="auto_create_teams_meeting" 
+                       string="Auto-create Teams Meeting"
+                       groups="calendar_teams_integration.group_teams_user"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Inherit Calendar Event Tree View -->
+    <record id="view_calendar_event_tree_teams" model="ir.ui.view">
+        <field name="name">calendar.event.tree.teams</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_tree"/>
+        <field name="arch" type="xml">
+            <!-- Add Teams meeting status column after location -->
+            <xpath expr="//field[@name='location']" position="after">
+                <field name="teams_meeting_created" 
+                       string="Teams" 
+                       widget="boolean_toggle"
+                       optional="show"
+                       decoration-success="teams_meeting_created"
+                       groups="calendar_teams_integration.group_teams_user"/>
+                <field name="teams_join_url" 
+                       string="Teams URL" 
+                       widget="url"
+                       optional="hide"
+                       invisible="not teams_join_url"
+                       groups="calendar_teams_integration.group_teams_user"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Inherit Calendar Event Search View -->
+    <record id="view_calendar_event_search_teams" model="ir.ui.view">
+        <field name="name">calendar.event.search.teams</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_search"/>
+        <field name="arch" type="xml">
+            <!-- Add Teams meeting filters -->
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <separator/>
+                <filter name="has_teams_meeting" 
+                        string="Has Teams Meeting" 
+                        domain="[('teams_meeting_created', '=', True)]"
+                        groups="calendar_teams_integration.group_teams_user"/>
+                <filter name="no_teams_meeting" 
+                        string="No Teams Meeting" 
+                        domain="[('teams_meeting_created', '=', False)]"
+                        groups="calendar_teams_integration.group_teams_user"/>
+                <filter name="auto_teams_enabled" 
+                        string="Auto Teams Enabled" 
+                        domain="[('auto_create_teams_meeting', '=', True)]"
+                        groups="calendar_teams_integration.group_teams_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Inherit Calendar Event Calendar View -->
+    <record id="view_calendar_event_calendar_teams" model="ir.ui.view">
+        <field name="name">calendar.event.calendar.teams</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_calendar"/>
+        <field name="arch" type="xml">
+            <!-- Add Teams join URL after videocall location -->
+            <xpath expr="//field[@name='videocall_location']" position="after">
+                <field name="teams_join_url" 
+                       widget="url" 
+                       text="Join Teams Meeting" 
+                       options="{'icon': 'fa fa-lg fa-video-camera'}" 
+                       invisible="not teams_join_url"/>
+            </xpath>
+            <!-- Add Teams meeting status fields (invisible for calendar logic) -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="teams_meeting_created" invisible="1"/>
+                <field name="teams_meeting_id" invisible="1"/>
+                <field name="auto_create_teams_meeting" invisible="1"/>
+                <field name="organizer_teams_connected" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

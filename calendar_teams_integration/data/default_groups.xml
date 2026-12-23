@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Default group assignments can be handled manually -->
+        <!-- Users should be assigned to appropriate Teams integration groups based on their role:
+             - calendar_teams_integration.group_teams_user for regular users
+             - calendar_teams_integration.group_teams_manager for team leads
+             - calendar_teams_integration.group_teams_admin for administrators
+        -->
+
+    </data>
+</odoo>

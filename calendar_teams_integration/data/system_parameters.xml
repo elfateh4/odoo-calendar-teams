@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default system parameters for Teams integration -->
+        <record id="teams_integration_client_id" model="ir.config_parameter">
+            <field name="key">teams_integration.client_id</field>
+            <field name="value"></field>
+        </record>
+
+        <record id="teams_integration_client_secret" model="ir.config_parameter">
+            <field name="key">teams_integration.client_secret</field>
+            <field name="value"></field>
+        </record>
+
+        <record id="teams_integration_redirect_uri" model="ir.config_parameter">
+            <field name="key">teams_integration.redirect_uri</field>
+            <field name="value">https://your-odoo-domain.com/calendar_teams/oauth/callback</field>
+        </record>
+
+        <record id="teams_integration_scope" model="ir.config_parameter">
+            <field name="key">teams_integration.scope</field>
+            <field name="value">https://graph.microsoft.com/OnlineMeetings.ReadWrite https://graph.microsoft.com/User.Read</field>
+        </record>
+
+        <record id="teams_integration_tenant_id" model="ir.config_parameter">
+            <field name="key">teams_integration.tenant_id</field>
+            <field name="value"></field>
+        </record>
+    </data>
+</odoo>

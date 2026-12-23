@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Teams Integration Wizard Form -->
+    <record id="view_teams_integration_wizard_form" model="ir.ui.view">
+        <field name="name">teams.integration.wizard.form</field>
+        <field name="model">teams.integration.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Configure Teams Integration">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Microsoft Teams Integration</h1>
+                    </div>
+                    <div class="alert alert-info" role="alert">
+                        <h4>
+                            <i class="fa fa-info-circle"/> Setup Instructions
+                        </h4>
+                        <p>
+                            This wizard will help you connect your Microsoft Teams account to Odoo 
+                            for automatic meeting creation.
+                        </p>
+                    </div>
+                    <group>
+                        <field name="user_id" readonly="1"/>
+                        <field name="state" invisible="1"/>
+                    </group>
+                    <div invisible="state != 'info'">
+                        <h3>What will happen:</h3>
+                        <ol>
+                            <li>You'll be redirected to Microsoft's secure login page</li>
+                            <li>Sign in with your Microsoft 365 account</li>
+                            <li>Grant permission for Odoo to create Teams meetings</li>
+                            <li>Return to Odoo with active integration</li>
+                        </ol>
+                        <div class="alert alert-warning" role="alert">
+                            <h5>
+                                <i class="fa fa-exclamation-triangle"/> Important Notes:
+                            </h5>
+                            <ul>
+                                <li>You need a Microsoft 365 account with Teams access</li>
+                                <li>Meetings will be created using your Teams account</li>
+                                <li>You can disconnect the integration at any time</li>
+                                <li>Your login credentials are never stored in Odoo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_start_authorization" 
+                            string="Connect to Microsoft Teams" 
+                            type="object" 
+                            class="btn-primary"
+                            invisible="state != 'info'"/>
+                    <button name="action_test_integration" 
+                            string="Test Integration" 
+                            type="object" 
+                            class="btn-secondary"
+                            invisible="state != 'info'"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>            </form>
+        </field>
+    </record>
+
+    <!-- Teams Integration Wizard Window Action -->
+    <record id="action_teams_integration_wizard" model="ir.actions.act_window">
+        <field name="name">Connect to Microsoft Teams</field>
+        <field name="res_model">teams.integration.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_teams_integration_wizard_form"/>
+    </record>
+</odoo>
