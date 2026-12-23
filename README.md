@@ -96,6 +96,7 @@ Settings → Users → open a user → Teams Integration tab → Configure Teams
 - Tokens are stored per user and refreshed before they expire.
 - A user can only create meetings with their own Microsoft account.
 - Access to the Teams menu is limited to the `group_teams_manager` group.
+- Tokens are stored in the database on the user record and are not encrypted at rest; protect them with database access control and encrypted backups.
 
 ## Limitations
 
